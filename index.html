@@ -26,11 +26,17 @@
       --floral-beige: #d9bf96;
       --accent-gold: #b89348;
 
-      /* Full-Scroll Floral PNG Overlay Controls */
+      /* Desktop Full-Scroll Floral PNG Controls */
       --floral-overhang: 0px;
       --floral-opacity: 1;
       --text-right-pad: 110px;
-      --text-right-pad-mobile: 72px;
+
+      /* Mobile Fixed-Width Repeating Floral PNG Controls */
+      --floral-mobile-image: none;
+      --floral-mobile-width: 90px;
+      --floral-mobile-overhang: 12px;
+      --floral-mobile-opacity: 1;
+      --text-right-pad-mobile: 78px;
 
       /* Media & Parchment Texture Controls */
       --custom-bg-image: none;
@@ -46,7 +52,7 @@
       /* Built-In Procedural Paper Grain Fallback */
       --procedural-grain: url("data:image/svg+xml,%3Csvg viewBox='0 0 240 240' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.28'/%3E%3C/svg%3E");
 
-      /* Seamless Fallback Floral Vine (Used only if floral.png is empty or missing) */
+      /* Seamless Fallback Floral Vine (Used only if PNGs are missing) */
       --floral-pattern: none;
     }
 
@@ -128,7 +134,7 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      z-index: 8; /* Always sits above the parchment & floral overlay */
+      z-index: 8;
     }
 
     .roller-finial {
@@ -228,7 +234,7 @@
         inset -12px 0 14px -8px rgba(45, 30, 10, 0.45);
     }
 
-    /* SCROLL PARCHMENT BODY (Clips vertically as it unrolls; allows horizontal floral overhang) */
+    /* SCROLL PARCHMENT BODY */
     .scroll-parchment {
       width: 94%;
       position: relative;
@@ -273,9 +279,7 @@
       mix-blend-mode: multiply;
     }
 
-    /* FULL-HEIGHT CANVAS INSIDE SCROLL:
-       Always keeps its full unrolled height so the floral PNG stays fixed to the
-       paper and reveals smoothly as .scroll-parchment unrolls (never squishes). */
+    /* FULL-HEIGHT CANVAS INSIDE SCROLL */
     .scroll-canvas {
       position: relative;
       width: 100%;
@@ -283,7 +287,7 @@
       padding: 18px 16px;
     }
 
-    /* FALLBACK SVG FLORAL STRIP (Shown only if floral.png is empty or missing) */
+    /* FALLBACK SVG FLORAL STRIP */
     .floral-strip {
       position: absolute;
       top: 0;
@@ -300,7 +304,7 @@
       background-color: rgba(110, 29, 48, 0.035);
     }
 
-    /* FULL-SCROLL FLORAL PNG OVERLAY (Covers entire scroll, sits on top, unrolls with paper) */
+    /* DESKTOP FULL-SCROLL FLORAL PNG OVERLAY */
     .floral-png {
       display: none;
       position: absolute;
@@ -310,8 +314,8 @@
       height: 100%;
       object-fit: cover;
       object-position: top center;
-      z-index: 6; /* Lies on top of parchment & text */
-      pointer-events: none; /* Buttons & links underneath stay clickable */
+      z-index: 6;
+      pointer-events: none;
       opacity: var(--floral-opacity);
       filter: drop-shadow(0 4px 10px rgba(19, 41, 75, 0.18));
       user-select: none;
@@ -324,6 +328,24 @@
 
     body.has-floral-png .floral-strip {
       display: none;
+    }
+
+    /* MOBILE FIXED-WIDTH REPEATING FLORAL PNG STRIP (Hidden on Desktop) */
+    .floral-mobile-strip {
+      display: none;
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      right: calc(var(--floral-mobile-overhang) * -1);
+      width: var(--floral-mobile-width);
+      z-index: 6;
+      pointer-events: none;
+      background-image: var(--floral-mobile-image);
+      background-repeat: repeat-y;
+      background-position: top right;
+      background-size: var(--floral-mobile-width) auto;
+      opacity: var(--floral-mobile-opacity);
+      filter: drop-shadow(-3px 4px 8px rgba(19, 41, 75, 0.22));
     }
 
     /* Inner Royal Frame — Everything Left-Aligned */
@@ -590,7 +612,6 @@
       transform: translateY(10px);
     }
 
-    /* Animated upward swipe gesture (shown on phones/touchscreens) */
     .swipe-anim {
       display: none;
       position: relative;
@@ -615,558 +636,3 @@
     }
 
     @keyframes swipeUpGesture {
-      0%   { transform: translateY(0) scale(0.85); opacity: 0; }
-      25%  { opacity: 1; }
-      75%  { transform: translateY(-16px) scale(1); opacity: 1; }
-      100% { transform: translateY(-20px) scale(0.7); opacity: 0; }
-    }
-
-    body.is-touch .swipe-anim {
-      display: inline-block;
-    }
-
-    body.is-touch #scroll-hint-arrow {
-      display: none;
-    }
-
-    #scroll-hint-arrow {
-      display: inline-block;
-      animation: bounceDown 1.6s ease-in-out infinite;
-    }
-
-    @keyframes bounceDown {
-      0%, 100% { transform: translateY(0); }
-      50% { transform: translateY(4px); }
-    }
-
-    /* =========================================================================
-       5. AUDIO TOGGLE BUTTON
-       ========================================================================= */
-    #audio-toggle {
-      position: fixed;
-      bottom: 20px;
-      right: 20px;
-      z-index: 25;
-      font-family: 'Cinzel', serif;
-      font-size: 0.7rem;
-      letter-spacing: 1.5px;
-      text-transform: uppercase;
-      padding: 10px 16px;
-      border-radius: 999px;
-      border: 1px solid var(--accent-gold);
-      background: rgba(19, 41, 75, 0.92);
-      color: var(--parchment-base);
-      cursor: pointer;
-      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.35);
-      transition: background-color 0.2s ease;
-    }
-
-    #audio-toggle:hover {
-      background: var(--text-blue-soft);
-    }
-
-    /* Mobile refinements */
-    @media (max-width: 560px) {
-      .scroll-track {
-        padding: 7vh 18px 14vh;
-      }
-      .scroll-canvas {
-        padding: 12px 10px;
-      }
-      .floral-strip {
-        width: 78px;
-        background-size: 78px auto;
-      }
-      .scroll-inner {
-        padding: 24px var(--text-right-pad-mobile) 30px 18px;
-      }
-      .roller-finial {
-        width: 20px;
-        height: 38px;
-      }
-    }
-  </style>
-</head>
-<body>
-
-  <!-- Background Song -->
-  <audio id="bg-music" loop preload="auto"></audio>
-
-  <!-- Fixed Crystal-Clear Scenic Background -->
-  <div class="scenic-bg" id="scenic-bg" aria-hidden="true">
-    <svg class="scenic-svg" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice">
-      <defs>
-        <linearGradient id="skyGrad" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0%" stop-color="#182f52" />
-          <stop offset="38%" stop-color="#3c5e80" />
-          <stop offset="68%" stop-color="#a58c7e" />
-          <stop offset="100%" stop-color="#e8cfa8" />
-        </linearGradient>
-      </defs>
-      <rect width="1440" height="900" fill="url(#skyGrad)" />
-      <path d="M0 540 Q180 410 380 490 T820 440 T1240 480 L1440 430 L1440 900 L0 900 Z" fill="#4b647d" opacity="0.72" />
-      <path d="M0 610 Q240 490 520 580 T1060 520 T1440 580 L1440 900 L0 900 Z" fill="#2e4a5e" opacity="0.86" />
-      <path d="M0 700 Q300 600 640 690 T1220 630 L1440 670 L1440 900 L0 900 Z" fill="#1b3544" />
-      <path d="M0 780 Q380 710 760 790 T1440 740 L1440 900 L0 900 Z" fill="#102333" />
-    </svg>
-  </div>
-
-  <!-- Scroll-Driven Unrolling Royal Scroll -->
-  <main class="scroll-track" id="scroll-track">
-    <div class="scroll-sticky">
-
-      <!-- Top Rolled Parchment Cylinder -->
-      <div class="scroll-roller-wrap roller-top" aria-hidden="true">
-        <div class="roller-finial roller-finial-left"></div>
-        <div class="roller-cylinder">
-          <div class="roller-texture"></div>
-          <div class="roller-shading"></div>
-        </div>
-        <div class="roller-finial roller-finial-right"></div>
-      </div>
-
-      <!-- Royal Beige Parchment Body -->
-      <article class="scroll-parchment" id="scroll-parchment">
-        <!-- Full-Height Canvas (Keeps floral PNG locked to paper as scroll unrolls) -->
-        <div class="scroll-canvas">
-          <!-- Fallback SVG Floral Pattern (Hidden automatically when floral.png loads) -->
-          <div class="floral-strip" aria-hidden="true"></div>
-
-          <!-- Full-Scroll Floral PNG Overlay (Spans entire scroll on top of paper) -->
-          <img id="floral-png" class="floral-png" alt="" aria-hidden="true" />
-
-          <div class="scroll-inner" id="scroll-inner">
-            <div class="bismillah" id="cfg-bismillah"></div>
-            <p class="translation" id="cfg-translation"></p>
-
-            <div class="ornament-divider" aria-hidden="true">&#10022;</div>
-
-            <div class="greeting-prefix" id="cfg-greeting-prefix"></div>
-            <h1 class="guest-name" id="guest-name">Honored Guest</h1>
-
-            <div class="formal-heading" id="cfg-invite-line"></div>
-            <p class="formal-sub" id="cfg-occasion-line"></p>
-
-            <div class="couple-block">
-              <h2 class="person-name" id="cfg-groom-name"></h2>
-              <p class="parent-details" id="cfg-groom-parents"></p>
-
-              <div class="ampersand-divider" aria-hidden="true">&amp;</div>
-
-              <h2 class="person-name" id="cfg-bride-name"></h2>
-              <p class="parent-details" id="cfg-bride-parents"></p>
-            </div>
-
-            <p class="invite-note" id="cfg-family-message"></p>
-
-            <div class="details-box">
-              <div class="detail-label">Date</div>
-              <div class="detail-value" id="cfg-date"></div>
-
-              <div class="detail-label">Venue</div>
-              <div class="detail-value" id="cfg-venue"></div>
-
-              <a
-                id="cfg-map-link"
-                class="map-btn"
-                href="#"
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                  <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
-                  <circle cx="12" cy="10" r="3"></circle>
-                </svg>
-                <span>View Venue on Google Maps</span>
-              </a>
-            </div>
-
-            <!-- Optional RSVP Section -->
-            <section id="rsvp-section" class="rsvp-box">
-              <div class="rsvp-prompt">Will You Be Joining Us?</div>
-              <div class="rsvp-actions">
-                <button class="rsvp-btn" type="button" onclick="sendRSVP('Attending')">
-                  Joyfully Accepts
-                </button>
-                <button class="rsvp-btn" type="button" onclick="sendRSVP('Declined')">
-                  Regretfully Declines
-                </button>
-              </div>
-              <div id="rsvp-msg"></div>
-            </section>
-          </div>
-        </div>
-      </article>
-
-      <!-- Bottom Rolled Parchment Cylinder -->
-      <div class="scroll-roller-wrap roller-bottom" aria-hidden="true">
-        <div class="roller-finial roller-finial-left"></div>
-        <div class="roller-cylinder">
-          <div class="roller-texture"></div>
-          <div class="roller-shading"></div>
-        </div>
-        <div class="roller-finial roller-finial-right"></div>
-      </div>
-
-      <!-- Device-Aware Unroll Prompt (Phone: Animated Swipe Up | PC: Scroll Down) -->
-      <button
-        type="button"
-        class="scroll-hint"
-        id="scroll-hint"
-        onclick="window.scrollBy({ top: window.innerHeight * 0.75, behavior: 'smooth' })"
-      >
-        <span class="swipe-anim" aria-hidden="true"><span class="swipe-dot"></span></span>
-        <span id="scroll-hint-text">Scroll down to unroll</span>
-        <span id="scroll-hint-arrow" aria-hidden="true">&#8595;</span>
-      </button>
-    </div>
-  </main>
-
-  <!-- Music Play / Mute Toggle -->
-  <button id="audio-toggle" type="button" onclick="toggleAudio()">Play Music</button>
-
-  <script>
-    /* =========================================================================
-       SINGLE UNIFIED SETTINGS SECTION — EDIT EVERYTHING HERE
-       ========================================================================= */
-    const INVITE_SETTINGS = {
-      // 1. SCROLL LAUNCH STATE
-      scroll: {
-        // How many pixels of the scroll are visible when the site first loads
-        initialVisibleHeight: 115
-      },
-
-      // 2. FULL-SCROLL FLORAL PNG OVERLAY
-      floral: {
-        image: "floral.png",            // Transparent PNG lying on top of the entire scroll
-        overhang: "30px",                // Set e.g. "16px" to let petals extend outside left/right edges
-        opacity: 1,                     // 0.1 to 1.0
-        textRightPadding: "110px",      // Right-side breathing room for text on PC
-        textRightPaddingMobile: "72px"  // Right-side breathing room for text on Phones
-      },
-
-      // 3. COLORS
-      colors: {
-        parchmentBase: "#f3e6cc",
-        parchmentDark: "#dcc59c",
-        textBlue: "#13294b",            // Main dark-blue text color
-        textBlueSoft: "#243f6b",        // Secondary dark-blue text color
-        floralMaroon: "#6e1d30",        // Maroon accent & fallback floral color
-        floralBeige: "#d9bf96",         // Beige accent & fallback floral color
-        accentGold: "#b89348"
-      },
-
-      // 4. INVITATION TEXT & DETAILS
-      content: {
-        bismillahArabic: "بِسْمِ ٱللَّٰهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ",
-        bismillahTranslation: "In the name of Allah, the Most Gracious and the Most Graceful",
-        greetingPrefix: "Dear",
-        defaultGuestName: "Honored Guest",
-        inviteLine: "You Are Cordially Invited",
-        occasionLine: "to the occasion of the waleema of",
-        groomName: "Ammar Faleel",
-        groomParents: "son of Late Eng. AMM Faleel and Mrs. Faleel of Asgiriya, Kandy",
-        brideName: "Asra Alawi",
-        brideParents: "Daughter of Mr. Alawi and Mrs. Alawi of Kahagolla, Bandarawela",
-        familyMessage: "Together with our families, we joyfully invite you to celebrate our wedding.",
-        dateText: "January 23rd, 2027",
-        venueName: "White Wings, Gampola",
-        mapUrl: "https://maps.google.com/?q=White+Wings+Gampola"
-      },
-
-      // 5. MEDIA & CUSTOM TEXTURES
-      media: {
-        backgroundImage: "background.jpg",      // Fixed background photo (leave "" for built-in SVG)
-        songUrl: "Tears.mp3",                   // Background song filename or URL
-        parchmentImage: "parchment.jpg",        // Parchment texture image (leave "" for built-in grain)
-        parchmentImageOpacity: 0.55,            // Blend strength (0.1 to 1.0)
-        parchmentTileSize: "420px auto"         // Seamless tile width
-      },
-
-      // 6. GOOGLE APPS SCRIPT BACKEND & OPTIONAL RSVP
-      backend: {
-        API_URL: "https://script.google.com/macros/s/AKfycbzTr-nS90A9hrEqud61j0m6L3G9nYLA8KgqeE85ErMTkiX8ggJ2ceWJ6TSmraqN3JGBaQ/exec",
-        ENABLE_RSVP: false
-      }
-    };
-
-    /* =========================================================================
-       BUILD SEAMLESS FALLBACK MAROON & BEIGE FLORAL VINE SVG
-       ========================================================================= */
-    function buildFloralPatternUrl(maroon, beige) {
-      const m = encodeURIComponent(maroon);
-      const b = encodeURIComponent(beige);
-      const svg = `
-        <svg xmlns='http://www.w3.org/2000/svg' width='120' height='260' viewBox='0 0 120 260'>
-          <path d='M78 0 C56 42, 98 84, 72 130 C46 176, 98 218, 78 260' fill='none' stroke='${m}' stroke-width='2.1' stroke-linecap='round' opacity='0.82'/>
-          <path d='M74 0 C64 44, 88 86, 68 130 C52 174, 88 216, 74 260' fill='none' stroke='${b}' stroke-width='1.2' opacity='0.9'/>
-          <path d='M74 36 C48 26, 36 40, 44 54 C54 58, 68 48, 74 36 Z' fill='${b}' stroke='${m}' stroke-width='1' opacity='0.92'/>
-          <path d='M82 62 C104 54, 112 68, 102 80 C92 82, 84 72, 82 62 Z' fill='${m}' opacity='0.78'/>
-          <path d='M68 158 C42 150, 32 164, 42 178 C54 180, 64 170, 68 158 Z' fill='${m}' opacity='0.75'/>
-          <path d='M80 194 C102 184, 112 198, 102 212 C90 214, 82 204, 80 194 Z' fill='${b}' stroke='${m}' stroke-width='1' opacity='0.92'/>
-          <g transform='translate(54, 86)'>
-            <ellipse cx='0' cy='-12' rx='7' ry='11' fill='${m}' opacity='0.88'/>
-            <ellipse cx='11' cy='-4' rx='7' ry='11' transform='rotate(72 11 -4)' fill='${m}' opacity='0.82'/>
-            <ellipse cx='7' cy='10' rx='7' ry='11' transform='rotate(144 7 10)' fill='${m}' opacity='0.88'/>
-            <ellipse cx='-7' cy='10' rx='7' ry='11' transform='rotate(216 -7 10)' fill='${m}' opacity='0.82'/>
-            <ellipse cx='-11' cy='-4' rx='7' ry='11' transform='rotate(288 -11 -4)' fill='${m}' opacity='0.88'/>
-            <circle cx='0' cy='0' r='6.5' fill='${b}' stroke='${m}' stroke-width='1.2'/>
-            <circle cx='0' cy='0' r='2.3' fill='${m}'/>
-          </g>
-          <g transform='translate(60, 218) scale(0.86)'>
-            <ellipse cx='0' cy='-12' rx='7' ry='11' fill='${b}' stroke='${m}' stroke-width='1.1'/>
-            <ellipse cx='11' cy='-4' rx='7' ry='11' transform='rotate(72 11 -4)' fill='${b}' stroke='${m}' stroke-width='1.1'/>
-            <ellipse cx='7' cy='10' rx='7' ry='11' transform='rotate(144 7 10)' fill='${b}' stroke='${m}' stroke-width='1.1'/>
-            <ellipse cx='-7' cy='10' rx='7' ry='11' transform='rotate(216 -7 10)' fill='${b}' stroke='${m}' stroke-width='1.1'/>
-            <ellipse cx='-11' cy='-4' rx='7' ry='11' transform='rotate(288 -11 -4)' fill='${b}' stroke='${m}' stroke-width='1.1'/>
-            <circle cx='0' cy='0' r='5.5' fill='${m}'/>
-            <circle cx='0' cy='0' r='2' fill='${b}'/>
-          </g>
-        </svg>
-      `.replace(/\s+/g, " ").trim();
-
-      return `url("data:image/svg+xml,${svg}")`;
-    }
-
-    /* =========================================================================
-       APPLY SETTINGS TO CSS VARIABLES, MEDIA, AND CONTENT
-       ========================================================================= */
-    function applySettings() {
-      const root = document.documentElement;
-      const { floral, colors, content, media } = INVITE_SETTINGS;
-
-      // Apply Theme Colors
-      root.style.setProperty("--parchment-base", colors.parchmentBase);
-      root.style.setProperty("--parchment-dark", colors.parchmentDark);
-      root.style.setProperty("--text-blue", colors.textBlue);
-      root.style.setProperty("--text-blue-soft", colors.textBlueSoft);
-      root.style.setProperty("--floral-maroon", colors.floralMaroon);
-      root.style.setProperty("--floral-beige", colors.floralBeige);
-      root.style.setProperty("--accent-gold", colors.accentGold);
-
-      // Build Fallback SVG Floral Pattern
-      root.style.setProperty(
-        "--floral-pattern",
-        buildFloralPatternUrl(colors.floralMaroon, colors.floralBeige)
-      );
-
-      // Apply Full-Scroll Floral PNG Overlay
-      root.style.setProperty("--floral-overhang", floral.overhang || "0px");
-      root.style.setProperty("--floral-opacity", String(floral.opacity ?? 1));
-      root.style.setProperty("--text-right-pad", floral.textRightPadding || "110px");
-      root.style.setProperty("--text-right-pad-mobile", floral.textRightPaddingMobile || "72px");
-
-      const floralImg = document.getElementById("floral-png");
-      if (floral.image && floral.image.trim() !== "") {
-        floralImg.onload = () => document.body.classList.add("has-floral-png");
-        floralImg.onerror = () => document.body.classList.remove("has-floral-png");
-        floralImg.src = floral.image.trim();
-      }
-
-      // Apply Fixed Scenic Background
-      const scenicBg = document.getElementById("scenic-bg");
-      if (media.backgroundImage && media.backgroundImage.trim() !== "") {
-        root.style.setProperty("--custom-bg-image", `url("${media.backgroundImage.trim()}")`);
-        scenicBg.classList.add("has-custom-bg");
-      }
-
-      // Apply Optional Custom Parchment Texture Image
-      if (media.parchmentImage && media.parchmentImage.trim() !== "") {
-        root.style.setProperty("--parchment-image", `url("${media.parchmentImage.trim()}")`);
-        root.style.setProperty("--parchment-img-opacity", String(media.parchmentImageOpacity ?? 0.55));
-        root.style.setProperty("--parchment-tile-size", media.parchmentTileSize || "420px auto");
-        document.body.classList.add("has-parchment-img");
-      }
-
-      // Apply Song Source
-      const audioEl = document.getElementById("bg-music");
-      if (media.songUrl && media.songUrl.trim() !== "") {
-        audioEl.src = media.songUrl.trim();
-      } else {
-        document.getElementById("audio-toggle").style.display = "none";
-      }
-
-      // Device-Aware Scroll / Swipe-Up Prompt
-      const isTouchDevice = window.matchMedia("(pointer: coarse)").matches || ("ontouchstart" in window);
-      if (isTouchDevice) {
-        document.body.classList.add("is-touch");
-        document.getElementById("scroll-hint-text").textContent = "Swipe up to unroll";
-      } else {
-        document.getElementById("scroll-hint-text").textContent = "Scroll down to unroll";
-      }
-
-      // Populate Invitation Text
-      document.getElementById("cfg-bismillah").textContent = content.bismillahArabic;
-      document.getElementById("cfg-translation").textContent = content.bismillahTranslation;
-      document.getElementById("cfg-greeting-prefix").textContent = content.greetingPrefix;
-      document.getElementById("guest-name").textContent = content.defaultGuestName;
-      document.getElementById("cfg-invite-line").textContent = content.inviteLine;
-      document.getElementById("cfg-occasion-line").textContent = content.occasionLine;
-      document.getElementById("cfg-groom-name").textContent = content.groomName;
-      document.getElementById("cfg-groom-parents").textContent = content.groomParents;
-      document.getElementById("cfg-bride-name").textContent = content.brideName;
-      document.getElementById("cfg-bride-parents").textContent = content.brideParents;
-      document.getElementById("cfg-family-message").textContent = content.familyMessage;
-      document.getElementById("cfg-date").textContent = content.dateText;
-      document.getElementById("cfg-venue").textContent = content.venueName;
-      document.getElementById("cfg-map-link").href = content.mapUrl;
-    }
-
-    /* =========================================================================
-       MUSIC AUTO-START ON FIRST SCROLL / SWIPE / TOUCH
-       ========================================================================= */
-    const audio = document.getElementById("bg-music");
-    const audioBtn = document.getElementById("audio-toggle");
-    let userToggledAudio = false;
-    let audioStarted = false;
-
-    function startAudioOnInteraction() {
-      if (userToggledAudio || audioStarted || !audio.src) return;
-      audio.volume = 0.6;
-      const playPromise = audio.play();
-      if (playPromise !== undefined) {
-        playPromise.then(() => {
-          audioStarted = true;
-          audioBtn.textContent = "Mute Music";
-          ["touchstart", "wheel", "pointerdown", "keydown", "scroll"].forEach((evt) => {
-            window.removeEventListener(evt, startAudioOnInteraction);
-          });
-        }).catch(() => {});
-      }
-    }
-
-    ["touchstart", "wheel", "pointerdown", "keydown", "scroll"].forEach((evt) => {
-      window.addEventListener(evt, startAudioOnInteraction, { passive: true });
-    });
-
-    function toggleAudio() {
-      userToggledAudio = true;
-      try {
-        if (audio.paused) {
-          audio.volume = 0.6;
-          audio.play().then(() => {
-            audioStarted = true;
-            audioBtn.textContent = "Mute Music";
-          }).catch(() => {});
-        } else {
-          audio.pause();
-          audioBtn.textContent = "Play Music";
-        }
-      } catch (err) {}
-    }
-
-    /* =========================================================================
-       SCROLL-LINKED UNROLLING & ROLLING CYLINDER ANIMATION (rAF)
-       ========================================================================= */
-    const parchment = document.getElementById("scroll-parchment");
-    const scrollHint = document.getElementById("scroll-hint");
-    let rafPending = false;
-
-    function updateScrollUnroll() {
-      rafPending = false;
-      const root = document.documentElement;
-
-      const fullHeight = parchment.scrollHeight;
-      const minHeight = Math.max(40, Number(INVITE_SETTINGS.scroll.initialVisibleHeight) || 115);
-      const unrollDistance = Math.max(380, window.innerHeight * 0.95);
-      const progress = Math.min(1, Math.max(0, window.scrollY / unrollDistance));
-
-      const currentHeight = Math.round(minHeight + (fullHeight - minHeight) * progress);
-      parchment.style.maxHeight = currentHeight + "px";
-
-      const rollOffsetPx = Math.round(progress * 260);
-      root.style.setProperty("--roll-offset", `${rollOffsetPx}px`);
-
-      const bottomRollHeight = (38 - progress * 12).toFixed(1);
-      root.style.setProperty("--bottom-roll-height", `${bottomRollHeight}px`);
-
-      const finialAngle = Math.round(progress * 540);
-      root.style.setProperty("--finial-rotation", `${finialAngle}deg`);
-
-      if (progress > 0.12) {
-        scrollHint.classList.add("hidden");
-      } else {
-        scrollHint.classList.remove("hidden");
-      }
-    }
-
-    function scheduleScrollUpdate() {
-      if (!rafPending) {
-        rafPending = true;
-        requestAnimationFrame(updateScrollUnroll);
-      }
-    }
-
-    window.addEventListener("scroll", scheduleScrollUpdate, { passive: true });
-    window.addEventListener("resize", scheduleScrollUpdate);
-
-    /* =========================================================================
-       DYNAMIC GUEST LOOKUP & OPTIONAL RSVP (GOOGLE APPS SCRIPT)
-       ========================================================================= */
-    const urlParams = new URLSearchParams(window.location.search);
-    const inviteId = urlParams.get("id");
-
-    async function loadGuest() {
-      const nameEl = document.getElementById("guest-name");
-      const apiUrl = (INVITE_SETTINGS.backend.API_URL || "").trim();
-
-      if (!inviteId || !apiUrl || apiUrl.includes("YOUR_APPS_SCRIPT")) {
-        nameEl.textContent = INVITE_SETTINGS.content.defaultGuestName;
-        return;
-      }
-
-      try {
-        const response = await fetch(`${apiUrl}?id=${encodeURIComponent(inviteId)}`);
-        if (!response.ok) throw new Error("Network response error");
-        const data = await response.json();
-
-        if (data && data.name) {
-          nameEl.textContent = data.name;
-        }
-
-        if (INVITE_SETTINGS.backend.ENABLE_RSVP && data && data.found) {
-          document.getElementById("rsvp-section").style.display = "block";
-          if (data.rsvp) {
-            document.getElementById("rsvp-msg").textContent = `Current status: ${data.rsvp}`;
-          }
-          scheduleScrollUpdate();
-        }
-      } catch (err) {
-        nameEl.textContent = INVITE_SETTINGS.content.defaultGuestName;
-      }
-    }
-
-    async function sendRSVP(status) {
-      const msgEl = document.getElementById("rsvp-msg");
-      const apiUrl = (INVITE_SETTINGS.backend.API_URL || "").trim();
-
-      if (!apiUrl || !inviteId) {
-        msgEl.textContent = "RSVP is currently unavailable.";
-        return;
-      }
-
-      msgEl.textContent = "Saving...";
-      try {
-        await fetch(apiUrl, {
-          method: "POST",
-          headers: { "Content-Type": "text/plain;charset=utf-8" },
-          body: JSON.stringify({ id: inviteId, status: status })
-        });
-        msgEl.textContent = `Thank you! Response recorded: ${status}`;
-      } catch (err) {
-        msgEl.textContent = "Could not save response. Please try again.";
-      }
-    }
-
-    /* =========================================================================
-       INITIALIZE ON LOAD
-       ========================================================================= */
-    applySettings();
-    window.addEventListener("load", () => {
-      updateScrollUnroll();
-      loadGuest();
-    });
-    updateScrollUnroll();
-  </script>
-</body>
-</html>
