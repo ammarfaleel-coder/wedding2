@@ -585,7 +585,7 @@
     }
 
     /* =========================================================================
-       4. DEVICE-AWARE SCROLL / SWIPE-UP ANIMATION PROMPT
+       4. SCROLL / MINIMAL PHONE SWIPE-UP MARK
        ========================================================================= */
     .scroll-hint {
       margin-top: 22px;
@@ -612,42 +612,52 @@
       transform: translateY(10px);
     }
 
-    .swipe-anim {
-      display: none;
-      position: relative;
-      width: 22px;
-      height: 32px;
-      border: 1.5px solid rgba(243, 230, 204, 0.65);
-      border-radius: 12px;
-      overflow: hidden;
+    /* On phones: strip away box, background, border, and text — show ONLY the swipe-up mark */
+    body.is-touch .scroll-hint {
+      background: transparent;
+      border: none;
+      backdrop-filter: none;
+      padding: 8px;
+      margin-top: 26px;
     }
 
-    .swipe-dot {
-      position: absolute;
-      left: 50%;
-      bottom: 4px;
-      width: 8px;
-      height: 8px;
-      margin-left: -4px;
-      border-radius: 50%;
-      background: var(--floral-beige);
-      box-shadow: 0 0 8px rgba(243, 230, 204, 0.9);
-      animation: swipeUpGesture 1.5s cubic-bezier(0.4, 0, 0.2, 1) infinite;
-    }
-
-    @keyframes swipeUpGesture {
-      0%   { transform: translateY(0) scale(0.85); opacity: 0; }
-      25%  { opacity: 1; }
-      75%  { transform: translateY(-16px) scale(1); opacity: 1; }
-      100% { transform: translateY(-20px) scale(0.7); opacity: 0; }
-    }
-
-    body.is-touch .swipe-anim {
-      display: inline-block;
-    }
-
+    body.is-touch #scroll-hint-text,
     body.is-touch #scroll-hint-arrow {
       display: none;
+    }
+
+    .swipe-mark {
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      filter: drop-shadow(0 2px 6px rgba(0, 0, 0, 0.65));
+    }
+
+    body.is-touch .swipe-mark {
+      display: flex;
+    }
+
+    .swipe-chevron {
+      width: 22px;
+      height: 22px;
+      stroke: #f3e6cc;
+      stroke-width: 2.4;
+      fill: none;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      margin-top: -10px;
+      animation: swipeMarkUp 1.5s ease-in-out infinite;
+    }
+
+    .swipe-chevron:first-child {
+      margin-top: 0;
+      animation-delay: 0.22s;
+    }
+
+    @keyframes swipeMarkUp {
+      0%   { opacity: 0; transform: translateY(10px); }
+      45%  { opacity: 1; }
+      100% { opacity: 0; transform: translateY(-12px); }
     }
 
     #scroll-hint-arrow {
@@ -696,7 +706,6 @@
       .scroll-canvas {
         padding: 12px 10px;
       }
-      /* Hide desktop full-scroll PNG on mobile when mobile PNG is loaded */
       body.has-mobile-floral-png .floral-png,
       body.has-mobile-floral-png .floral-strip {
         display: none;
@@ -720,8 +729,8 @@
 </head>
 <body>
 
-  <!-- Background Song -->
-  <audio id="bg-music" loop preload="auto"></audio>
+  <!-- Background Song (Autoplays on load; unlocks on first tap if browser restricts autoplay) -->
+  <audio id="bg-music" autoplay loop preload="auto"></audio>
 
   <!-- Fixed Crystal-Clear Scenic Background -->
   <div class="scenic-bg" id="scenic-bg" aria-hidden="true">
@@ -841,14 +850,18 @@
         <div class="roller-finial roller-finial-right"></div>
       </div>
 
-      <!-- Device-Aware Unroll Prompt -->
+      <!-- Phone: Minimal Swipe-Up Mark Only | PC: Scroll Down Prompt -->
       <button
         type="button"
         class="scroll-hint"
         id="scroll-hint"
+        aria-label="Unroll invitation"
         onclick="window.scrollBy({ top: window.innerHeight * 0.75, behavior: 'smooth' })"
       >
-        <span class="swipe-anim" aria-hidden="true"><span class="swipe-dot"></span></span>
+        <span class="swipe-mark" aria-hidden="true">
+          <svg class="swipe-chevron" viewBox="0 0 24 24"><polyline points="6 15 12 9 18 15"></polyline></svg>
+          <svg class="swipe-chevron" viewBox="0 0 24 24"><polyline points="6 15 12 9 18 15"></polyline></svg>
+        </span>
         <span id="scroll-hint-text">Scroll down to unroll</span>
         <span id="scroll-hint-arrow" aria-hidden="true">&#8595;</span>
       </button>
@@ -870,16 +883,16 @@
 
       // 2. FLORAL PNG SETTINGS (SEPARATE FOR DESKTOP & MOBILE)
       floral: {
-        // --- DESKTOP (Full-scroll overlay, unchanged) ---
+        // --- DESKTOP (Full-scroll overlay) ---
         desktopImage: "floral.png",
-        desktopOverhang: "0px",         // e.g., "16px" lets petals extend outside left/right edges
+        desktopOverhang: "0px",
         desktopOpacity: 1,
         textRightPadding: "110px",
 
         // --- MOBILE (Fixed-width repeating seamless PNG on the right side) ---
         mobileImage: "floral-mobile.png",
-        mobileWidth: "90px",            // Fixed width — never changes while scrolling
-        mobileOverhang: "12px",         // Positive value spills out to the right; "0px" stays flush
+        mobileWidth: "90px",
+        mobileOverhang: "12px",
         mobileOpacity: 1,
         textRightPaddingMobile: "78px"
       },
@@ -974,7 +987,6 @@
       const root = document.documentElement;
       const { floral, colors, content, media } = INVITE_SETTINGS;
 
-      // Apply Theme Colors
       root.style.setProperty("--parchment-base", colors.parchmentBase);
       root.style.setProperty("--parchment-dark", colors.parchmentDark);
       root.style.setProperty("--text-blue", colors.textBlue);
@@ -983,13 +995,12 @@
       root.style.setProperty("--floral-beige", colors.floralBeige);
       root.style.setProperty("--accent-gold", colors.accentGold);
 
-      // Build Fallback SVG Floral Pattern
       root.style.setProperty(
         "--floral-pattern",
         buildFloralPatternUrl(colors.floralMaroon, colors.floralBeige)
       );
 
-      // Apply Desktop Full-Scroll Floral PNG
+      // Desktop Full-Scroll Floral PNG
       root.style.setProperty("--floral-overhang", floral.desktopOverhang || "0px");
       root.style.setProperty("--floral-opacity", String(floral.desktopOpacity ?? 1));
       root.style.setProperty("--text-right-pad", floral.textRightPadding || "110px");
@@ -1001,7 +1012,7 @@
         floralImg.src = floral.desktopImage.trim();
       }
 
-      // Apply Mobile Fixed-Width Repeating Seamless Floral PNG
+      // Mobile Fixed-Width Repeating Seamless Floral PNG
       root.style.setProperty("--floral-mobile-width", floral.mobileWidth || "90px");
       root.style.setProperty("--floral-mobile-overhang", floral.mobileOverhang || "12px");
       root.style.setProperty("--floral-mobile-opacity", String(floral.mobileOpacity ?? 1));
@@ -1016,14 +1027,14 @@
         mobileProbe.src = floral.mobileImage.trim();
       }
 
-      // Apply Fixed Scenic Background
+      // Fixed Scenic Background
       const scenicBg = document.getElementById("scenic-bg");
       if (media.backgroundImage && media.backgroundImage.trim() !== "") {
         root.style.setProperty("--custom-bg-image", `url("${media.backgroundImage.trim()}")`);
         scenicBg.classList.add("has-custom-bg");
       }
 
-      // Apply Optional Custom Parchment Texture Image
+      // Parchment Texture Image
       if (media.parchmentImage && media.parchmentImage.trim() !== "") {
         root.style.setProperty("--parchment-image", `url("${media.parchmentImage.trim()}")`);
         root.style.setProperty("--parchment-img-opacity", String(media.parchmentImageOpacity ?? 0.55));
@@ -1031,7 +1042,7 @@
         document.body.classList.add("has-parchment-img");
       }
 
-      // Apply Song Source
+      // Song Source
       const audioEl = document.getElementById("bg-music");
       if (media.songUrl && media.songUrl.trim() !== "") {
         audioEl.src = media.songUrl.trim();
@@ -1040,13 +1051,10 @@
         document.getElementById("audio-toggle").style.display = "none";
       }
 
-      // Device-Aware Scroll / Swipe-Up Prompt
+      // Detect Phone / Touch Device
       const isTouchDevice = window.matchMedia("(pointer: coarse)").matches || ("ontouchstart" in window);
       if (isTouchDevice) {
         document.body.classList.add("is-touch");
-        document.getElementById("scroll-hint-text").textContent = "Swipe up to unroll";
-      } else {
-        document.getElementById("scroll-hint-text").textContent = "Scroll down to unroll";
       }
 
       // Populate Invitation Text
@@ -1067,17 +1075,16 @@
     }
 
     /* =========================================================================
-       MUSIC AUTO-START (FIXED: NO LONGER CONFLICTS WITH PLAY/MUTE BUTTON)
+       MUSIC AUTOPLAY ON LAUNCH + INSTANT FALLBACK ON FIRST TAP/CLICK
        ========================================================================= */
     const audio = document.getElementById("bg-music");
     const audioBtn = document.getElementById("audio-toggle");
     let userToggledAudio = false;
     let audioStarted = false;
 
-    const unlockEvents = ["click", "touchend", "touchstart", "pointerdown", "keydown", "wheel", "scroll"];
+    const unlockEvents = ["click", "touchend", "pointerdown", "keydown"];
 
-    function startAudioOnInteraction(e) {
-      // Ignore clicks/touches on the Play/Mute button itself so toggleAudio() handles it cleanly
+    function tryPlayMusic(e) {
       if (e && e.target && e.target.closest && e.target.closest("#audio-toggle")) return;
       if (userToggledAudio || audioStarted || !audio.src) return;
 
@@ -1087,20 +1094,20 @@
         playPromise.then(() => {
           audioStarted = true;
           audioBtn.textContent = "Mute Music";
-          unlockEvents.forEach((evt) => window.removeEventListener(evt, startAudioOnInteraction));
+          unlockEvents.forEach((evt) => window.removeEventListener(evt, tryPlayMusic));
         }).catch(() => {
-          // If browser rejected a passive scroll event, listeners remain active for the next tap/click
+          // Browser blocked unmuted autoplay; fallback listeners stay active for first tap
         });
       }
     }
 
     unlockEvents.forEach((evt) => {
-      window.addEventListener(evt, startAudioOnInteraction, { passive: true });
+      window.addEventListener(evt, tryPlayMusic, { passive: true });
     });
 
     function toggleAudio() {
       userToggledAudio = true;
-      unlockEvents.forEach((evt) => window.removeEventListener(evt, startAudioOnInteraction));
+      unlockEvents.forEach((evt) => window.removeEventListener(evt, tryPlayMusic));
 
       try {
         if (audio.paused) {
@@ -1226,6 +1233,7 @@
     window.addEventListener("load", () => {
       updateScrollUnroll();
       loadGuest();
+      tryPlayMusic(); // Attempt immediate autoplay as soon as site opens
     });
     updateScrollUnroll();
   </script>
