@@ -659,11 +659,15 @@
 
     .guest-name {
       font-family: 'Great Vibes', cursive;
-      font-size: clamp(2.15rem, 5.8vw, 2.95rem);
+      font-size: clamp(2rem, 5.5vw, 2.85rem);
       color: var(--text-blue);
-      line-height: 1.25;
+      line-height: 1.3;
       margin-bottom: 18px;
-      word-break: break-word;
+      max-width: 100%;
+      padding-right: 12px; /* Buffer for cursive swashes */
+      white-space: normal;
+      overflow-wrap: break-word;
+      word-wrap: break-word;
     }
 
     .formal-heading {
@@ -1166,7 +1170,7 @@
         desktopImage: "floral.png",
         desktopOverhang: "30px",
         desktopOpacity: 1,
-        textRightPadding: "0px",
+        textRightPadding: "100px",
 
         // --- MOBILE (Fixed-width repeating seamless PNG on the right side) ---
         mobileImage: "floral-mobile.png",
@@ -1212,7 +1216,7 @@
         backgroundImage: "background.jpg",
         songUrl: "Tears.mp3",
         parchmentImage: "parchment.jpg",
-        parchmentImageOpacity: 0.55,
+        parchmentImageOpacity: 0.75,
         parchmentTileSize: "420px auto",
         curtainImage: ""
       },
@@ -1495,6 +1499,7 @@
 
         if (data && data.name) {
           nameEl.textContent = data.name;
+          scheduleScrollUpdate();
         }
 
         if (INVITE_SETTINGS.backend.ENABLE_RSVP && data && data.found) {
