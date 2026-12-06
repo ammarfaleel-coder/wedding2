@@ -94,14 +94,20 @@
        ========================================================================= */
     .scenic-bg {
       position: fixed;
-      inset: 0;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100vh;
+      height: 100lvh; /* Locks to full screen height so the mobile address bar never shifts it */
       z-index: 0;
       background-color: #182b40;
       background-image: var(--custom-bg-image);
       background-size: cover;
-      background-position: center;
+      background-position: center center;
       background-repeat: no-repeat;
       pointer-events: none;
+      transform: translateZ(0); /* Locks background to a fixed GPU layer on mobile */
+      will-change: transform;
     }
 
     .scenic-svg {
@@ -496,7 +502,7 @@
       width: calc(100% + (var(--floral-overhang) * 2));
       height: 100%;
       object-fit: cover;
-      object-position: top center;
+      object-position: top right; /* Locks the right edge so flowers on the right never crop */
       z-index: 6;
       pointer-events: none;
       opacity: var(--floral-opacity);
