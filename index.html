@@ -1101,10 +1101,12 @@
             <div class="details-box">
               <div class="detail-label">Date</div>
               <div class="detail-value" id="cfg-date"></div>
-
+              
+              <div class="detail-label">Time</div>
+              <div class="detail-value" id="cfg-time"></div>
+              
               <div class="detail-label">Venue</div>
               <div class="detail-value" id="cfg-venue"></div>
-
               <a
                 id="cfg-map-link"
                 class="map-btn"
@@ -1192,10 +1194,10 @@
         image: "floral-mobile.png",     // Seamless vertically repeating floral PNG
         opacity: 1,
         desktopWidth: "180px",          // Fixed column width on PC
-        desktopOverhang: "50px",        // Right-edge overhang on PC
+        desktopOverhang: "30px",        // Right-edge overhang on PC
         textRightPadding: "100px",      // Safe right margin for text on PC
-        mobileWidth: "100px",           // Fixed column width on Mobile
-        mobileOverhang: "25px",         // Right-edge overhang on Mobile
+        mobileWidth: "110px",           // Fixed column width on Mobile
+        mobileOverhang: "20px",         // Right-edge overhang on Mobile
         textRightPaddingMobile: "78px"  // Safe right margin for text on Mobile
       },
 
@@ -1226,6 +1228,7 @@
         brideParents: "Daughter of Mr. Alawi and Mrs. Alawi of Kahagolla, Bandarawela",
         familyMessage: "Together with our families, we joyfully invite you to celebrate our wedding.",
         dateText: "January 23rd, 2027",
+        timeText: "1 PM Onwards",
         venueName: "White Wings, Gampola",
         mapUrl: "https://maps.google.com/?q=White+Wings+Gampola"
       },
@@ -1385,6 +1388,7 @@
       document.getElementById("cfg-bride-parents").textContent = content.brideParents;
       document.getElementById("cfg-family-message").textContent = content.familyMessage;
       document.getElementById("cfg-date").textContent = content.dateText;
+      document.getElementById("cfg-time").textContent = content.timeText;
       document.getElementById("cfg-venue").textContent = content.venueName;
       document.getElementById("cfg-map-link").href = content.mapUrl;
     }
