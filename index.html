@@ -33,22 +33,20 @@
       --feather-width: clamp(110px, 28vw, 180px);
       --feather-glow-size: 170px;
 
-      /* Desktop Full-Scroll Floral PNG Controls */
-      --floral-overhang: 0px;
+      /* Unified Repeating Floral Column Controls (PC & Mobile) */
+      --floral-repeat-image: none;
+      --floral-desktop-width: 140px;
+      --floral-desktop-overhang: 30px;
+      --floral-mobile-width: 100px;
+      --floral-mobile-overhang: 25px;
       --floral-opacity: 1;
-      --text-right-pad: 110px;
-
-      /* Mobile Fixed-Width Repeating Floral PNG Controls */
-      --floral-mobile-image: none;
-      --floral-mobile-width: 90px;
-      --floral-mobile-overhang: 12px;
-      --floral-mobile-opacity: 1;
+      --text-right-pad: 150px;
       --text-right-pad-mobile: 78px;
 
       /* Media & Texture Controls */
       --custom-bg-image: none;
       --parchment-image: none;
-      --parchment-img-opacity: 0.55;
+      --parchment-img-opacity: 0.75;
       --parchment-tile-size: 420px auto;
       --curtain-image: none;
 
@@ -61,7 +59,7 @@
       --procedural-grain: url("data:image/svg+xml,%3Csvg viewBox='0 0 240 240' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.28'/%3E%3C/svg%3E");
       --curtain-weave: url("data:image/svg+xml,%3Csvg viewBox='0 0 120 120' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='w'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='1.6 0.45' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23w)' opacity='0.22'/%3E%3C/svg%3E");
 
-      /* Seamless Fallback Floral Vine (Used only if PNGs are missing) */
+      /* Seamless Fallback Floral Vine (Used only if PNG is missing) */
       --floral-pattern: none;
     }
 
@@ -333,7 +331,6 @@
       flex-shrink: 0;
       position: relative;
       z-index: 3;
-      /* Turned navy-blue lacquer shaft with 3D cylindrical lighting + rolling grooves */
       background-color: var(--text-blue);
       background-image:
         repeating-linear-gradient(
@@ -358,7 +355,6 @@
         inset 0 1px 2px rgba(255, 255, 255, 0.25);
     }
 
-    /* Gold Metallic Collar (Ferrule) where the parchment meets the handle */
     .roller-finial::before {
       content: "";
       position: absolute;
@@ -383,7 +379,6 @@
       z-index: 2;
     }
 
-    /* Sculpted Acorn / Dome End Knob */
     .roller-finial::after {
       content: "";
       position: absolute;
@@ -401,32 +396,27 @@
       box-shadow: 0 5px 10px rgba(0, 0, 0, 0.45);
       z-index: 1;
     }
-    
-    /* Left Finial Mirroring */
+
     .roller-finial-left {
       margin-right: -3px;
       border-radius: 6px 0 0 6px;
     }
-    .roller-finial-left::before {
-      right: -2px;
-    }
+    .roller-finial-left::before { right: -2px; }
     .roller-finial-left::after {
       left: -13px;
       border-radius: 50% 4px 4px 50%;
     }
-    
-    /* Right Finial Mirroring */
+
     .roller-finial-right {
       margin-left: -3px;
       border-radius: 0 6px 6px 0;
     }
-    .roller-finial-right::before {
-      left: -2px;
-    }
+    .roller-finial-right::before { left: -2px; }
     .roller-finial-right::after {
       right: -13px;
       border-radius: 4px 50% 50% 4px;
     }
+
     .roller-cylinder {
       position: relative;
       flex: 1;
@@ -560,44 +550,26 @@
       background-color: rgba(110, 29, 48, 0.035);
     }
 
-    /* DESKTOP FULL-SCROLL FLORAL PNG OVERLAY */
-    .floral-png {
-      display: none;
-      position: absolute;
-      top: 0;
-      left: calc(var(--floral-overhang) * -1);
-      width: calc(100% + (var(--floral-overhang) * 2));
-      height: 100%;
-      object-fit: cover;
-      object-position: top right; /* Locks the right edge so flowers on the right never crop */
-      z-index: 6;
-      pointer-events: none;
-      opacity: var(--floral-opacity);
-      filter: drop-shadow(0 4px 10px rgba(19, 41, 75, 0.18));
-      user-select: none;
-      -webkit-user-drag: none;
-    }
-
-    body.has-floral-png .floral-png { display: block; }
-    body.has-floral-png .floral-strip { display: none; }
-
-    /* MOBILE FIXED-WIDTH REPEATING FLORAL PNG STRIP (Hidden on Desktop) */
-    .floral-mobile-strip {
+    /* UNIFIED FIXED-WIDTH REPEATING FLORAL PNG COLUMN (BOTH PC & MOBILE) */
+    .floral-repeat-strip {
       display: none;
       position: absolute;
       top: 0;
       bottom: 0;
-      right: calc(var(--floral-mobile-overhang) * -1);
-      width: var(--floral-mobile-width);
+      right: calc(var(--floral-desktop-overhang) * -1);
+      width: var(--floral-desktop-width);
       z-index: 6;
       pointer-events: none;
-      background-image: var(--floral-mobile-image);
+      background-image: var(--floral-repeat-image);
       background-repeat: repeat-y;
       background-position: top right;
-      background-size: var(--floral-mobile-width) auto;
-      opacity: var(--floral-mobile-opacity);
+      background-size: var(--floral-desktop-width) auto;
+      opacity: var(--floral-opacity);
       filter: drop-shadow(-3px 4px 8px rgba(19, 41, 75, 0.22));
     }
+
+    body.has-floral-png .floral-strip { display: none; }
+    body.has-floral-png .floral-repeat-strip { display: block; }
 
     /* Inner Royal Frame — Everything Left-Aligned */
     .scroll-inner {
@@ -664,7 +636,7 @@
       line-height: 1.3;
       margin-bottom: 18px;
       max-width: 100%;
-      padding-right: 12px; /* Buffer for cursive swashes */
+      padding-right: 12px;
       white-space: normal;
       overflow-wrap: break-word;
       word-wrap: break-word;
@@ -785,7 +757,9 @@
       transform: translateY(-1px);
     }
 
-    /* Optional RSVP Section */
+    /* =========================================================================
+       RSVP SECTION — IDENTICAL BUTTON DIMENSIONS + RUBBER SEAL STAMP EFFECT
+       ========================================================================= */
     .rsvp-box {
       display: none;
       margin-top: 20px;
@@ -799,37 +773,83 @@
       letter-spacing: 2px;
       text-transform: uppercase;
       color: var(--text-blue);
-      margin-bottom: 12px;
+      margin-bottom: 14px;
     }
 
+    /* Equal 2-column grid guarantees identical width & height on all screens */
     .rsvp-actions {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: flex-start;
-      gap: 10px;
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+      max-width: 390px;
     }
 
     .rsvp-btn {
+      width: 100%;
+      min-height: 48px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
       font-family: 'Cinzel', serif;
-      font-size: 0.74rem;
-      letter-spacing: 1.4px;
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 1.3px;
+      line-height: 1.3;
       text-transform: uppercase;
-      padding: 10px 18px;
+      padding: 10px 12px;
       border-radius: 6px;
-      border: 1px solid var(--text-blue);
+      border: 1.5px solid var(--text-blue);
       background: transparent;
       color: var(--text-blue);
       cursor: pointer;
-      transition: background-color 0.2s ease, color 0.2s ease;
+      position: relative;
+      transition: background-color 0.2s ease, color 0.2s ease, opacity 0.25s ease, transform 0.2s ease;
     }
 
-    .rsvp-btn:hover {
+    .rsvp-btn:hover:not(.stamped) {
       background: var(--text-blue);
       color: var(--parchment-base);
     }
 
+    /* Rubber Seal / Ink Stamp Appearance upon Click */
+    .rsvp-btn.stamped {
+      color: var(--floral-maroon);
+      border: 3px double var(--floral-maroon);
+      background-color: rgba(110, 29, 48, 0.08);
+      background-image: var(--procedural-grain);
+      background-blend-mode: multiply;
+      box-shadow:
+        inset 0 0 0 1.5px rgba(110, 29, 48, 0.35),
+        0 2px 6px rgba(110, 29, 48, 0.16);
+      font-weight: 700;
+      letter-spacing: 1.8px;
+      border-radius: 4px;
+      transform: rotate(-3.5deg);
+      animation: rubberStampImpact 0.32s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    .rsvp-btn.not-selected {
+      opacity: 0.42;
+    }
+
+    @keyframes rubberStampImpact {
+      0% {
+        transform: scale(1.32) rotate(-8deg);
+        opacity: 0.4;
+      }
+      65% {
+        transform: scale(0.95) rotate(-3deg);
+        opacity: 1;
+      }
+      100% {
+        transform: scale(1) rotate(-3.5deg);
+        opacity: 0.94;
+      }
+    }
+
     #rsvp-msg {
-      margin-top: 12px;
+      margin-top: 14px;
       font-size: 1rem;
       font-weight: 600;
       color: var(--text-blue);
@@ -863,7 +883,6 @@
       transform: translateY(10px);
     }
 
-    /* On phones: strip away box, background, border, and text — show ONLY the swipe-up mark */
     body.is-touch .scroll-hint {
       background: transparent;
       border: none;
@@ -951,18 +970,16 @@
     }
 
     /* =========================================================================
-       7. MOBILE VIEW — FIXED-WIDTH REPEATING SEAMLESS FLORAL PNG
+       7. MOBILE REFINEMENTS
        ========================================================================= */
     @media (max-width: 560px) {
       .scroll-track { padding: 7vh 18px 14vh; }
       .scroll-canvas { padding: 12px 10px; }
 
-      body.has-mobile-floral-png .floral-png,
-      body.has-mobile-floral-png .floral-strip {
-        display: none;
-      }
-      body.has-mobile-floral-png .floral-mobile-strip {
-        display: block;
+      .floral-repeat-strip {
+        right: calc(var(--floral-mobile-overhang) * -1);
+        width: var(--floral-mobile-width);
+        background-size: var(--floral-mobile-width) auto;
       }
 
       .floral-strip {
@@ -973,9 +990,19 @@
         padding: 24px var(--text-right-pad-mobile) 30px 18px;
       }
       .roller-finial {
-        width: 20px;
+        width: 22px;
+        height: 26px;
+      }
+      .roller-finial::before {
+        width: 7px;
         height: 38px;
       }
+      .roller-finial::after {
+        width: 12px;
+        height: 18px;
+      }
+      .roller-finial-left::after { left: -10px; }
+      .roller-finial-right::after { right: -10px; }
     }
   </style>
 </head>
@@ -1044,11 +1071,8 @@
           <!-- Fallback SVG Floral Pattern -->
           <div class="floral-strip" aria-hidden="true"></div>
 
-          <!-- Desktop Full-Scroll Floral PNG Overlay -->
-          <img id="floral-png" class="floral-png" alt="" aria-hidden="true" />
-
-          <!-- Mobile Fixed-Width Repeating Seamless Floral PNG -->
-          <div class="floral-mobile-strip" aria-hidden="true"></div>
+          <!-- Unified Fixed-Width Repeating Seamless Floral PNG (PC & Mobile) -->
+          <div class="floral-repeat-strip" aria-hidden="true"></div>
 
           <div class="scroll-inner" id="scroll-inner">
             <div class="bismillah" id="cfg-bismillah"></div>
@@ -1100,10 +1124,10 @@
             <section id="rsvp-section" class="rsvp-box">
               <div class="rsvp-prompt">Will You Be Joining Us?</div>
               <div class="rsvp-actions">
-                <button class="rsvp-btn" type="button" onclick="sendRSVP('Attending')">
+                <button id="rsvp-accept" class="rsvp-btn" type="button" onclick="sendRSVP('Attending')">
                   Joyfully Accepts
                 </button>
-                <button class="rsvp-btn" type="button" onclick="sendRSVP('Declined')">
+                <button id="rsvp-decline" class="rsvp-btn" type="button" onclick="sendRSVP('Declined')">
                   Regretfully Declines
                 </button>
               </div>
@@ -1151,7 +1175,6 @@
     const INVITE_SETTINGS = {
       // 1. SCROLL LAUNCH STATE (Behind Curtains)
       scroll: {
-        // How many pixels of the scroll are visible right after the curtains part
         initialVisibleHeight: 115
       },
 
@@ -1164,20 +1187,16 @@
         promptText: "Tap to Open"
       },
 
-      // 3. FLORAL PNG SETTINGS (SEPARATE FOR DESKTOP & MOBILE)
+      // 3. UNIFIED REPEATING FLORAL COLUMN (USED ON BOTH PC & MOBILE)
       floral: {
-        // --- DESKTOP (Full-scroll overlay) ---
-        desktopImage: "floral.png",
-        desktopOverhang: "30px",
-        desktopOpacity: 1,
-        textRightPadding: "150px",
-
-        // --- MOBILE (Fixed-width repeating seamless PNG on the right side) ---
-        mobileImage: "floral-mobile.png",
-        mobileWidth: "100px",
-        mobileOverhang: "25px",
-        mobileOpacity: 1,
-        textRightPaddingMobile: "78px"
+        image: "floral-mobile.png",     // Seamless vertically repeating floral PNG
+        opacity: 1,
+        desktopWidth: "140px",          // Fixed column width on PC
+        desktopOverhang: "30px",        // Right-edge overhang on PC
+        textRightPadding: "150px",      // Safe right margin for text on PC
+        mobileWidth: "100px",           // Fixed column width on Mobile
+        mobileOverhang: "25px",         // Right-edge overhang on Mobile
+        textRightPaddingMobile: "78px"  // Safe right margin for text on Mobile
       },
 
       // 4. COLORS
@@ -1299,31 +1318,22 @@
         buildFloralPatternUrl(colors.floralMaroon, colors.floralBeige)
       );
 
-      // Apply Desktop Full-Scroll Floral PNG
-      root.style.setProperty("--floral-overhang", floral.desktopOverhang || "0px");
-      root.style.setProperty("--floral-opacity", String(floral.desktopOpacity ?? 1));
-      root.style.setProperty("--text-right-pad", floral.textRightPadding || "110px");
-
-      const floralImg = document.getElementById("floral-png");
-      if (floral.desktopImage && floral.desktopImage.trim() !== "") {
-        floralImg.onload = () => document.body.classList.add("has-floral-png");
-        floralImg.onerror = () => document.body.classList.remove("has-floral-png");
-        floralImg.src = floral.desktopImage.trim();
-      }
-
-      // Apply Mobile Fixed-Width Repeating Seamless Floral PNG
-      root.style.setProperty("--floral-mobile-width", floral.mobileWidth || "90px");
-      root.style.setProperty("--floral-mobile-overhang", floral.mobileOverhang || "12px");
-      root.style.setProperty("--floral-mobile-opacity", String(floral.mobileOpacity ?? 1));
+      // Apply Unified Repeating Floral Column (PC & Mobile)
+      root.style.setProperty("--floral-desktop-width", floral.desktopWidth || "140px");
+      root.style.setProperty("--floral-desktop-overhang", floral.desktopOverhang || "30px");
+      root.style.setProperty("--floral-mobile-width", floral.mobileWidth || "100px");
+      root.style.setProperty("--floral-mobile-overhang", floral.mobileOverhang || "25px");
+      root.style.setProperty("--floral-opacity", String(floral.opacity ?? 1));
+      root.style.setProperty("--text-right-pad", floral.textRightPadding || "150px");
       root.style.setProperty("--text-right-pad-mobile", floral.textRightPaddingMobile || "78px");
 
-      if (floral.mobileImage && floral.mobileImage.trim() !== "") {
-        const mobileProbe = new Image();
-        mobileProbe.onload = () => {
-          root.style.setProperty("--floral-mobile-image", `url("${floral.mobileImage.trim()}")`);
-          document.body.classList.add("has-mobile-floral-png");
+      if (floral.image && floral.image.trim() !== "") {
+        const floralProbe = new Image();
+        floralProbe.onload = () => {
+          root.style.setProperty("--floral-repeat-image", `url("${floral.image.trim()}")`);
+          document.body.classList.add("has-floral-png");
         };
-        mobileProbe.src = floral.mobileImage.trim();
+        floralProbe.src = floral.image.trim();
       }
 
       // Apply Fixed Scenic Background
@@ -1342,7 +1352,7 @@
       // Apply Optional Custom Parchment Texture Image
       if (media.parchmentImage && media.parchmentImage.trim() !== "") {
         root.style.setProperty("--parchment-image", `url("${media.parchmentImage.trim()}")`);
-        root.style.setProperty("--parchment-img-opacity", String(media.parchmentImageOpacity ?? 0.55));
+        root.style.setProperty("--parchment-img-opacity", String(media.parchmentImageOpacity ?? 0.75));
         root.style.setProperty("--parchment-tile-size", media.parchmentTileSize || "420px auto");
         document.body.classList.add("has-parchment-img");
       }
@@ -1478,10 +1488,30 @@
     window.addEventListener("resize", scheduleScrollUpdate);
 
     /* =========================================================================
-       DYNAMIC GUEST LOOKUP & OPTIONAL RSVP (GOOGLE APPS SCRIPT)
+       DYNAMIC GUEST LOOKUP & RUBBER SEAL RSVP (GOOGLE APPS SCRIPT)
        ========================================================================= */
     const urlParams = new URLSearchParams(window.location.search);
     const inviteId = urlParams.get("id");
+
+    function applyStampState(status) {
+      const acceptBtn = document.getElementById("rsvp-accept");
+      const declineBtn = document.getElementById("rsvp-decline");
+      if (!acceptBtn || !declineBtn) return;
+
+      acceptBtn.classList.remove("stamped", "not-selected");
+      declineBtn.classList.remove("stamped", "not-selected");
+
+      // Force reflow so the stamp impact animation replays cleanly on re-click
+      void acceptBtn.offsetWidth;
+
+      if (status === "Attending") {
+        acceptBtn.classList.add("stamped");
+        declineBtn.classList.add("not-selected");
+      } else if (status === "Declined") {
+        declineBtn.classList.add("stamped");
+        acceptBtn.classList.add("not-selected");
+      }
+    }
 
     async function loadGuest() {
       const nameEl = document.getElementById("guest-name");
@@ -1505,6 +1535,7 @@
         if (INVITE_SETTINGS.backend.ENABLE_RSVP && data && data.found) {
           document.getElementById("rsvp-section").style.display = "block";
           if (data.rsvp) {
+            applyStampState(data.rsvp);
             document.getElementById("rsvp-msg").textContent = `Current status: ${data.rsvp}`;
           }
           scheduleScrollUpdate();
@@ -1523,6 +1554,7 @@
         return;
       }
 
+      applyStampState(status);
       msgEl.textContent = "Saving...";
       try {
         await fetch(apiUrl, {
