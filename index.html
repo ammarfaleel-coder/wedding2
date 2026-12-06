@@ -326,40 +326,107 @@
       z-index: 8;
     }
 
+    /* Realistic Lathe-Turned Royal Finials */
     .roller-finial {
-      width: 24px;
-      height: 44px;
-      border-radius: 8px;
+      width: 28px;
+      height: 30px;
       flex-shrink: 0;
       position: relative;
+      z-index: 3;
+      /* Turned navy-blue lacquer shaft with 3D cylindrical lighting + rolling grooves */
+      background-color: var(--text-blue);
+      background-image:
+        repeating-linear-gradient(
+          180deg,
+          rgba(255, 255, 255, 0.08) 0px,
+          rgba(255, 255, 255, 0.08) 1px,
+          transparent 1px,
+          transparent 6px
+        ),
+        linear-gradient(
+          180deg,
+          #091426 0%,
+          #2b4c7e 24%,
+          #4a70a8 36%,
+          var(--text-blue) 58%,
+          #07101f 88%,
+          #162c4d 100%
+        );
+      background-position: 0 var(--roll-offset), 0 0;
+      box-shadow:
+        0 8px 14px rgba(0, 0, 0, 0.48),
+        inset 0 1px 2px rgba(255, 255, 255, 0.25);
+    }
+
+    /* Gold Metallic Collar (Ferrule) where the parchment meets the handle */
+    .roller-finial::before {
+      content: "";
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 9px;
+      height: 44px;
+      border-radius: 4px;
       background: linear-gradient(
         180deg,
-        var(--text-blue-soft) 0%,
-        var(--text-blue) 45%,
-        #081325 85%,
-        var(--text-blue) 100%
+        #6b4e16 0%,
+        #e8cb7e 25%,
+        #fff4cc 38%,
+        #b89348 60%,
+        #52390b 88%,
+        #9e7a34 100%
       );
-      border: 1px solid var(--accent-gold);
-      box-shadow: 0 5px 12px rgba(0, 0, 0, 0.45);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      overflow: hidden;
+      box-shadow:
+        0 5px 10px rgba(0, 0, 0, 0.5),
+        inset 1px 0 1px rgba(255, 255, 255, 0.45),
+        inset -1px 0 2px rgba(0, 0, 0, 0.45);
+      z-index: 2;
     }
 
+    /* Sculpted Acorn / Dome End Knob */
     .roller-finial::after {
       content: "";
-      width: 14px;
-      height: 14px;
-      border-radius: 50%;
-      border: 2px dashed var(--floral-beige);
-      transform: rotate(var(--finial-rotation));
-      will-change: transform;
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 16px;
+      height: 22px;
+      background: radial-gradient(
+        circle at 45% 30%,
+        #fff3c4 0%,
+        #dfc17b 28%,
+        #b89348 60%,
+        #543a0c 100%
+      );
+      box-shadow: 0 5px 10px rgba(0, 0, 0, 0.45);
+      z-index: 1;
     }
-
-    .roller-finial-left { margin-right: -4px; }
-    .roller-finial-right { margin-left: -4px; }
-
+    
+    /* Left Finial Mirroring */
+    .roller-finial-left {
+      margin-right: -3px;
+      border-radius: 6px 0 0 6px;
+    }
+    .roller-finial-left::before {
+      right: -2px;
+    }
+    .roller-finial-left::after {
+      left: -13px;
+      border-radius: 50% 4px 4px 50%;
+    }
+    
+    /* Right Finial Mirroring */
+    .roller-finial-right {
+      margin-left: -3px;
+      border-radius: 0 6px 6px 0;
+    }
+    .roller-finial-right::before {
+      left: -2px;
+    }
+    .roller-finial-right::after {
+      right: -13px;
+      border-radius: 4px 50% 50% 4px;
+    }
     .roller-cylinder {
       position: relative;
       flex: 1;
