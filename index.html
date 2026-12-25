@@ -20,13 +20,13 @@
     :root {
       --parchment-base: #f3e6cc;
       --parchment-dark: #dcc59c;
-      --text-blue: #13294b;
-      --text-blue-soft: #243f6b;
+      --text-blue: #395a42;
+      --text-blue-soft: #994900;
       --floral-maroon: #6e1d30;
       --floral-beige: #d9bf96;
       --accent-gold: #b89348;
       --accent-gold-light: #dfc17b;
-      --curtain-color: #13294b;
+      --curtain-color: #758467;
       --curtain-trim: #c5a059;
 
       /* Feather Controls */
@@ -96,15 +96,15 @@
       left: 0;
       width: 100%;
       height: 100vh;
-      height: 100lvh; /* Locks to full screen height so the mobile address bar never shifts it */
+      height: 100lvh;
       z-index: 0;
-      background-color: #182b40;
+      background-color: var(--text-blue);
       background-image: var(--custom-bg-image);
       background-size: cover;
       background-position: right center;
       background-repeat: no-repeat;
       pointer-events: none;
-      transform: translateZ(0); /* Locks background to a fixed GPU layer on mobile */
+      transform: translateZ(0);
       will-change: transform;
     }
 
@@ -184,7 +184,7 @@
       top: 0;
       bottom: 0;
       width: 10px;
-      background: linear-gradient(180deg, var(--curtain-trim), #f2dc9b, var(--curtain-trim));
+      background: linear-gradient(180deg, var(--curtain-trim), var(--accent-gold-light), var(--curtain-trim));
       box-shadow: 0 0 14px rgba(0, 0, 0, 0.5);
       pointer-events: none;
     }
@@ -228,8 +228,8 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      background: radial-gradient(circle, rgba(243, 230, 204, 0.14) 0%, rgba(19, 41, 75, 0) 72%);
-      border: 1px solid rgba(197, 160, 89, 0.45);
+      background: radial-gradient(circle, color-mix(in srgb, var(--parchment-base) 16%, transparent) 0%, transparent 72%);
+      border: 1px solid color-mix(in srgb, var(--curtain-trim) 55%, transparent);
       box-shadow: 0 12px 40px rgba(0, 0, 0, 0.35);
       transition: transform 0.35s ease, border-color 0.35s ease;
     }
@@ -324,7 +324,7 @@
       z-index: 8;
     }
 
-    /* Realistic Lathe-Turned Royal Finials */
+    /* Realistic Lathe-Turned Royal Finials — Tied to Settings Colors */
     .roller-finial {
       width: 28px;
       height: 30px;
@@ -335,24 +335,22 @@
       background-image:
         repeating-linear-gradient(
           180deg,
-          rgba(255, 255, 255, 0.08) 0px,
-          rgba(255, 255, 255, 0.08) 1px,
+          color-mix(in srgb, var(--parchment-base) 14%, transparent) 0px,
+          color-mix(in srgb, var(--parchment-base) 14%, transparent) 1px,
           transparent 1px,
           transparent 6px
         ),
         linear-gradient(
           180deg,
-          #374739 0%,
-          #8ca68f 24%,
-          #aec6b1 36%,
-          #6f8872 58%,
-          #2b382d 88%,
-          #536956 100%
+          color-mix(in srgb, var(--text-blue) 70%, black) 0%,
+          color-mix(in srgb, var(--text-blue) 78%, var(--floral-beige)) 32%,
+          var(--text-blue) 62%,
+          color-mix(in srgb, var(--text-blue) 55%, black) 100%
         );
       background-position: 0 var(--roll-offset), 0 0;
       box-shadow:
         0 8px 14px rgba(0, 0, 0, 0.48),
-        inset 0 1px 2px rgba(255, 255, 255, 0.25);
+        inset 0 1px 2px color-mix(in srgb, var(--parchment-base) 30%, transparent);
     }
 
     .roller-finial::before {
@@ -365,17 +363,12 @@
       border-radius: 4px;
       background: linear-gradient(
         180deg,
-        #6b4e16 0%,
-        #e8cb7e 25%,
-        #fff4cc 38%,
-        #b89348 60%,
-        #52390b 88%,
-        #9e7a34 100%
+        color-mix(in srgb, var(--accent-gold) 55%, black) 0%,
+        var(--accent-gold-light) 32%,
+        var(--accent-gold) 65%,
+        color-mix(in srgb, var(--accent-gold) 45%, black) 100%
       );
-      box-shadow:
-        0 5px 10px rgba(0, 0, 0, 0.5),
-        inset 1px 0 1px rgba(255, 255, 255, 0.45),
-        inset -1px 0 2px rgba(0, 0, 0, 0.45);
+      box-shadow: 0 5px 10px rgba(0, 0, 0, 0.5);
       z-index: 2;
     }
 
@@ -388,10 +381,10 @@
       height: 22px;
       background: radial-gradient(
         circle at 45% 30%,
-        #fff3c4 0%,
-        #dfc17b 28%,
-        #b89348 60%,
-        #543a0c 100%
+        var(--parchment-base) 0%,
+        var(--accent-gold-light) 32%,
+        var(--accent-gold) 68%,
+        color-mix(in srgb, var(--accent-gold) 45%, black) 100%
       );
       box-shadow: 0 5px 10px rgba(0, 0, 0, 0.45);
       z-index: 1;
@@ -461,23 +454,23 @@
       background:
         repeating-linear-gradient(
           180deg,
-          rgba(120, 92, 48, 0.08) 0px,
-          rgba(120, 92, 48, 0.08) 1px,
+          color-mix(in srgb, var(--parchment-dark) 45%, transparent) 0px,
+          color-mix(in srgb, var(--parchment-dark) 45%, transparent) 1px,
           transparent 1px,
           transparent 7px
         ),
         linear-gradient(
           180deg,
-          rgba(105, 80, 42, 0.55) 0%,
-          rgba(255, 250, 238, 0.55) 26%,
-          rgba(243, 230, 204, 0.12) 52%,
-          rgba(95, 70, 34, 0.52) 84%,
-          rgba(35, 24, 10, 0.72) 100%
+          color-mix(in srgb, var(--parchment-dark) 75%, var(--text-blue)) 0%,
+          color-mix(in srgb, var(--parchment-base) 85%, white) 26%,
+          color-mix(in srgb, var(--parchment-base) 25%, transparent) 52%,
+          color-mix(in srgb, var(--parchment-dark) 80%, var(--text-blue)) 84%,
+          color-mix(in srgb, var(--text-blue) 75%, black) 100%
         );
       background-position: 0 var(--roll-offset), 0 0;
       box-shadow:
-        inset 12px 0 14px -8px rgba(45, 30, 10, 0.45),
-        inset -12px 0 14px -8px rgba(45, 30, 10, 0.45);
+        inset 12px 0 14px -8px color-mix(in srgb, var(--text-blue) 45%, transparent),
+        inset -12px 0 14px -8px color-mix(in srgb, var(--text-blue) 45%, transparent);
     }
 
     /* SCROLL PARCHMENT BODY */
@@ -490,7 +483,7 @@
       will-change: max-height;
       background-color: var(--parchment-base);
       background-image:
-        radial-gradient(circle at 30% 0%, rgba(255, 252, 244, 0.48), transparent 65%),
+        radial-gradient(circle at 30% 0%, color-mix(in srgb, var(--parchment-base) 65%, white), transparent 65%),
         linear-gradient(
           90deg,
           var(--parchment-dark) 0%,
@@ -500,8 +493,8 @@
         );
       box-shadow:
         0 18px 45px rgba(0, 0, 0, 0.4),
-        inset 0 16px 20px -10px rgba(19, 41, 75, 0.32),
-        inset 0 -16px 20px -10px rgba(19, 41, 75, 0.32);
+        inset 0 16px 20px -10px color-mix(in srgb, var(--text-blue) 32%, transparent),
+        inset 0 -16px 20px -10px color-mix(in srgb, var(--text-blue) 32%, transparent);
     }
 
     .scroll-parchment::before {
@@ -546,8 +539,8 @@
       background-repeat: repeat-y;
       background-position: right top;
       background-size: 118px auto;
-      border-left: 1px solid rgba(110, 29, 48, 0.16);
-      background-color: rgba(110, 29, 48, 0.035);
+      border-left: 1px solid color-mix(in srgb, var(--floral-maroon) 18%, transparent);
+      background-color: color-mix(in srgb, var(--floral-maroon) 4%, transparent);
     }
 
     /* UNIFIED FIXED-WIDTH REPEATING FLORAL PNG COLUMN (BOTH PC & MOBILE) */
@@ -565,7 +558,7 @@
       background-position: top right;
       background-size: var(--floral-desktop-width) auto;
       opacity: var(--floral-opacity);
-      filter: drop-shadow(-3px 4px 8px rgba(19, 41, 75, 0.22));
+      filter: drop-shadow(-3px 4px 8px color-mix(in srgb, var(--text-blue) 24%, transparent));
     }
 
     body.has-floral-png .floral-strip { display: none; }
@@ -583,7 +576,7 @@
     }
 
     /* =========================================================================
-       4. LEFT-ALIGNED DARK-BLUE TYPOGRAPHY & INVITATION CONTENT
+       4. LEFT-ALIGNED TYPOGRAPHY, DUA BLOCK & INVITATION CONTENT
        ========================================================================= */
     .bismillah {
       font-family: 'Gulzar', serif;
@@ -692,7 +685,7 @@
       content: "";
       width: 72px;
       height: 1px;
-      background: rgba(110, 29, 48, 0.35);
+      background: color-mix(in srgb, var(--floral-maroon) 35%, transparent);
     }
 
     .invite-note {
@@ -702,12 +695,48 @@
       line-height: 1.65;
       color: var(--text-blue);
       max-width: 460px;
-      margin-bottom: 24px;
+      margin-bottom: 20px;
+    }
+
+    /* Dua Block Above Details Section */
+    .dua-box {
+      border-top: 1px solid color-mix(in srgb, var(--text-blue) 24%, transparent);
+      padding: 18px 0 16px;
+      margin-bottom: 4px;
+      max-width: 460px;
+    }
+
+    .dua-arabic {
+      font-family: 'Gulzar', serif;
+      font-size: clamp(1.35rem, 3.8vw, 1.8rem);
+      color: var(--text-blue);
+      line-height: 1.75;
+      direction: rtl;
+      text-align: right;
+      margin-bottom: 8px;
+    }
+
+    .dua-transliteration {
+      font-family: 'Cinzel', serif;
+      font-size: 0.78rem;
+      letter-spacing: 1.1px;
+      color: var(--floral-maroon);
+      margin-bottom: 4px;
+      line-height: 1.5;
+    }
+
+    .dua-translation {
+      font-family: 'Cormorant Garamond', serif;
+      font-style: italic;
+      font-size: 1.04rem;
+      font-weight: 600;
+      color: var(--text-blue-soft);
+      line-height: 1.5;
     }
 
     .details-box {
-      border-top: 1px solid rgba(19, 41, 75, 0.22);
-      border-bottom: 1px solid rgba(19, 41, 75, 0.22);
+      border-top: 1px solid color-mix(in srgb, var(--text-blue) 22%, transparent);
+      border-bottom: 1px solid color-mix(in srgb, var(--text-blue) 22%, transparent);
       padding: 18px 0;
       margin-bottom: 22px;
     }
@@ -748,7 +777,7 @@
       text-transform: uppercase;
       border-radius: 6px;
       border: 1px solid var(--accent-gold);
-      box-shadow: 0 4px 14px rgba(19, 41, 75, 0.25);
+      box-shadow: 0 4px 14px color-mix(in srgb, var(--text-blue) 25%, transparent);
       transition: background-color 0.25s ease, transform 0.2s ease;
     }
 
@@ -764,7 +793,7 @@
       display: none;
       margin-top: 20px;
       padding-top: 18px;
-      border-top: 1px dashed rgba(19, 41, 75, 0.25);
+      border-top: 1px dashed color-mix(in srgb, var(--text-blue) 25%, transparent);
     }
 
     .rsvp-prompt {
@@ -776,7 +805,6 @@
       margin-bottom: 14px;
     }
 
-    /* Equal 2-column grid guarantees identical width & height on all screens */
     .rsvp-actions {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -812,16 +840,15 @@
       color: var(--parchment-base);
     }
 
-    /* Rubber Seal / Ink Stamp Appearance upon Click */
     .rsvp-btn.stamped {
       color: var(--floral-maroon);
       border: 3px double var(--floral-maroon);
-      background-color: rgba(110, 29, 48, 0.08);
+      background-color: color-mix(in srgb, var(--floral-maroon) 8%, transparent);
       background-image: var(--procedural-grain);
       background-blend-mode: multiply;
       box-shadow:
-        inset 0 0 0 1.5px rgba(110, 29, 48, 0.35),
-        0 2px 6px rgba(110, 29, 48, 0.16);
+        inset 0 0 0 1.5px color-mix(in srgb, var(--floral-maroon) 35%, transparent),
+        0 2px 6px color-mix(in srgb, var(--floral-maroon) 16%, transparent);
       font-weight: 700;
       letter-spacing: 1.8px;
       border-radius: 4px;
@@ -834,18 +861,9 @@
     }
 
     @keyframes rubberStampImpact {
-      0% {
-        transform: scale(1.32) rotate(-8deg);
-        opacity: 0.4;
-      }
-      65% {
-        transform: scale(0.95) rotate(-3deg);
-        opacity: 1;
-      }
-      100% {
-        transform: scale(1) rotate(-3.5deg);
-        opacity: 0.94;
-      }
+      0% { transform: scale(1.32) rotate(-8deg); opacity: 0.4; }
+      65% { transform: scale(0.95) rotate(-3deg); opacity: 1; }
+      100% { transform: scale(1) rotate(-3.5deg); opacity: 0.94; }
     }
 
     #rsvp-msg {
@@ -856,13 +874,13 @@
     }
 
     /* =========================================================================
-       5. SCROLL / MINIMAL PHONE SWIPE-UP MARK
+       5. SCROLL / MINIMAL PHONE SWIPE-UP MARK (PC: GREEN FROM SETTINGS)
        ========================================================================= */
     .scroll-hint {
       margin-top: 22px;
       padding: 10px 22px;
       border-radius: 999px;
-      background: rgba(19, 41, 75, 0.88);
+      background: color-mix(in srgb, var(--text-blue) 90%, transparent);
       border: 1px solid var(--floral-beige);
       color: var(--parchment-base);
       font-family: 'Cinzel', serif;
@@ -874,7 +892,11 @@
       align-items: center;
       gap: 10px;
       backdrop-filter: blur(4px);
-      transition: opacity 0.45s ease, transform 0.45s ease;
+      transition: opacity 0.45s ease, transform 0.45s ease, background-color 0.25s ease;
+    }
+
+    .scroll-hint:hover {
+      background: var(--text-blue);
     }
 
     .scroll-hint.hidden {
@@ -908,7 +930,7 @@
     .swipe-chevron {
       width: 22px;
       height: 22px;
-      stroke: #395a42;
+      stroke: var(--text-blue);
       stroke-width: 2.4;
       fill: none;
       stroke-linecap: round;
@@ -953,7 +975,7 @@
       padding: 10px 16px;
       border-radius: 999px;
       border: 1px solid var(--accent-gold);
-      background: rgba(57, 90, 66, 0.5);
+      background: color-mix(in srgb, var(--text-blue) 78%, transparent);
       color: var(--parchment-base);
       cursor: pointer;
       box-shadow: 0 4px 16px rgba(0, 0, 0, 0.35);
@@ -962,7 +984,7 @@
       transition: opacity 0.6s ease 1s, background-color 0.2s ease;
     }
 
-    #audio-toggle:hover { background: var(--text-blue-soft); }
+    #audio-toggle:hover { background: var(--text-blue); }
 
     body.opened #audio-toggle {
       opacity: 1;
@@ -1098,13 +1120,20 @@
 
             <p class="invite-note" id="cfg-family-message"></p>
 
+            <!-- Dua Block Above Details Section -->
+            <section class="dua-box" id="cfg-dua-box" aria-label="Wedding Dua">
+              <div class="dua-arabic" id="cfg-dua-arabic" lang="ar" dir="rtl"></div>
+              <p class="dua-transliteration" id="cfg-dua-transliteration"></p>
+              <p class="dua-translation" id="cfg-dua-translation"></p>
+            </section>
+
             <div class="details-box">
               <div class="detail-label">Date</div>
               <div class="detail-value" id="cfg-date"></div>
-              
+
               <div class="detail-label">Time</div>
               <div class="detail-value" id="cfg-time"></div>
-              
+
               <div class="detail-label">Venue</div>
               <div class="detail-value" id="cfg-venue"></div>
               <a
@@ -1191,14 +1220,14 @@
 
       // 3. UNIFIED REPEATING FLORAL COLUMN (USED ON BOTH PC & MOBILE)
       floral: {
-        image: "floral-mobile.png",     // Seamless vertically repeating floral PNG
+        image: "floral-mobile.png",
         opacity: 1,
-        desktopWidth: "180px",          // Fixed column width on PC
-        desktopOverhang: "30px",        // Right-edge overhang on PC
-        textRightPadding: "100px",      // Safe right margin for text on PC
-        mobileWidth: "110px",           // Fixed column width on Mobile
-        mobileOverhang: "20px",         // Right-edge overhang on Mobile
-        textRightPaddingMobile: "78px"  // Safe right margin for text on Mobile
+        desktopWidth: "180px",
+        desktopOverhang: "30px",
+        textRightPadding: "100px",
+        mobileWidth: "110px",
+        mobileOverhang: "20px",
+        textRightPaddingMobile: "78px"
       },
 
       // 4. COLORS
@@ -1214,7 +1243,7 @@
         curtainTrim: "#c5a059"
       },
 
-      // 5. INVITATION TEXT & DETAILS
+      // 5. INVITATION TEXT, DUA & DETAILS
       content: {
         bismillahArabic: "بِسْمِ ٱللَّٰهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ",
         bismillahTranslation: "In the name of Allah, the Most Gracious and the Most Graceful",
@@ -1227,6 +1256,12 @@
         brideName: "Asra Alavi",
         brideParents: "Daughter of Mr. Alavi and Mrs. Alavi of Kahagolla, Bandarawela",
         familyMessage: "Together with our families, we joyfully invite you to celebrate our wedding.",
+        dua: {
+          enabled: true,
+          arabic: "بَارَكَ اللَّهُ لَكَ وَبَارَكَ عَلَيْكَ وَجَمَعَ بَيْنَكُمَا فِي خَيْرٍ",
+          transliteration: "Barakallahu laka wa baraka 'alayka wa jama'a baynakuma fi khayr",
+          translation: "May Allah bless you and shower His blessings upon you, and unite you both in goodness."
+        },
         dateText: "January 23rd, 2027",
         timeText: "1 PM Onwards",
         venueName: "White Wings, Gampola",
@@ -1311,9 +1346,7 @@
       root.style.setProperty("--feather-glow-size", feather.glowCircleSize || "170px");
       document.getElementById("feather-img").src = feather.image || "feather.png";
       document.getElementById("cfg-feather-prompt").textContent = feather.promptText || "Tap to Open";
-      if (!feather.showGlowCircle) {
-        document.getElementById("feather-glow").classList.add("no-ring");
-      }
+      document.getElementById("feather-glow").classList.toggle("no-ring", !feather.showGlowCircle);
 
       // Build Fallback SVG Floral Pattern
       root.style.setProperty(
@@ -1337,6 +1370,9 @@
           document.body.classList.add("has-floral-png");
         };
         floralProbe.src = floral.image.trim();
+      } else {
+        root.style.setProperty("--floral-repeat-image", "none");
+        document.body.classList.remove("has-floral-png");
       }
 
       // Apply Fixed Scenic Background
@@ -1344,12 +1380,18 @@
       if (media.backgroundImage && media.backgroundImage.trim() !== "") {
         root.style.setProperty("--custom-bg-image", `url("${media.backgroundImage.trim()}")`);
         scenicBg.classList.add("has-custom-bg");
+      } else {
+        root.style.setProperty("--custom-bg-image", "none");
+        scenicBg.classList.remove("has-custom-bg");
       }
 
       // Apply Optional Custom Curtain Fabric Image
       if (media.curtainImage && media.curtainImage.trim() !== "") {
         root.style.setProperty("--curtain-image", `url("${media.curtainImage.trim()}")`);
         document.body.classList.add("has-curtain-img");
+      } else {
+        root.style.setProperty("--curtain-image", "none");
+        document.body.classList.remove("has-curtain-img");
       }
 
       // Apply Optional Custom Parchment Texture Image
@@ -1358,6 +1400,9 @@
         root.style.setProperty("--parchment-img-opacity", String(media.parchmentImageOpacity ?? 0.75));
         root.style.setProperty("--parchment-tile-size", media.parchmentTileSize || "420px auto");
         document.body.classList.add("has-parchment-img");
+      } else {
+        root.style.setProperty("--parchment-image", "none");
+        document.body.classList.remove("has-parchment-img");
       }
 
       // Apply Song Source
@@ -1387,6 +1432,16 @@
       document.getElementById("cfg-bride-name").textContent = content.brideName;
       document.getElementById("cfg-bride-parents").textContent = content.brideParents;
       document.getElementById("cfg-family-message").textContent = content.familyMessage;
+
+      // Populate Dua Above Details Section
+      const dua = content.dua || {};
+      const duaBox = document.getElementById("cfg-dua-box");
+      const hasDua = dua.enabled !== false && (dua.arabic || dua.transliteration || dua.translation);
+      duaBox.style.display = hasDua ? "block" : "none";
+      document.getElementById("cfg-dua-arabic").textContent = dua.arabic || "";
+      document.getElementById("cfg-dua-transliteration").textContent = dua.transliteration || "";
+      document.getElementById("cfg-dua-translation").textContent = dua.translation || "";
+
       document.getElementById("cfg-date").textContent = content.dateText;
       document.getElementById("cfg-time").textContent = content.timeText;
       document.getElementById("cfg-venue").textContent = content.venueName;
@@ -1505,7 +1560,6 @@
       acceptBtn.classList.remove("stamped", "not-selected");
       declineBtn.classList.remove("stamped", "not-selected");
 
-      // Force reflow so the stamp impact animation replays cleanly on re-click
       void acceptBtn.offsetWidth;
 
       if (status === "Attending") {
