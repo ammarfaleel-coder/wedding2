@@ -702,7 +702,53 @@
       line-height: 1.65;
       color: var(--text-blue);
       max-width: 460px;
-      margin-bottom: 24px;
+      margin-bottom: 20px;
+    }
+
+    /* NEWLYWEDS PRAYER & DUA SECTION */
+    .dua-box {
+      padding: 16px 0;
+      margin-bottom: 6px;
+      border-top: 1px solid rgba(19, 41, 75, 0.22);
+      max-width: 460px;
+    }
+
+    .prayer-request {
+      font-family: 'Cinzel', serif;
+      font-size: 0.76rem;
+      font-weight: 600;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--floral-maroon);
+      margin-bottom: 10px;
+    }
+
+    .dua-arabic {
+      font-family: 'Gulzar', serif;
+      font-size: clamp(1.45rem, 4.1vw, 1.9rem);
+      color: var(--text-blue);
+      line-height: 1.75;
+      margin-bottom: 6px;
+      direction: rtl;
+      text-align: left;
+    }
+
+    .dua-transliteration {
+      font-family: 'Cormorant Garamond', serif;
+      font-style: italic;
+      font-size: 1.04rem;
+      font-weight: 600;
+      line-height: 1.5;
+      color: var(--text-blue-soft);
+      margin-bottom: 4px;
+    }
+
+    .dua-translation {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.04rem;
+      font-weight: 600;
+      line-height: 1.5;
+      color: var(--text-blue);
     }
 
     .details-box {
@@ -1098,6 +1144,14 @@
 
             <p class="invite-note" id="cfg-family-message"></p>
 
+            <!-- Prayer Request & Newlyweds Dua -->
+            <div class="dua-box">
+              <div class="prayer-request" id="cfg-prayer-request"></div>
+              <div class="dua-arabic" id="cfg-dua-arabic"></div>
+              <p class="dua-transliteration" id="cfg-dua-transliteration"></p>
+              <p class="dua-translation" id="cfg-dua-translation"></p>
+            </div>
+
             <div class="details-box">
               <div class="detail-label">Date</div>
               <div class="detail-value" id="cfg-date"></div>
@@ -1227,6 +1281,10 @@
         brideName: "Asra Alavi",
         brideParents: "Daughter of Mr. Alavi and Mrs. Alavi of Kahagolla, Bandarawela",
         familyMessage: "Together with our families, we joyfully invite you to celebrate our wedding.",
+        prayerRequest: "Please include the newlyweds in your prayers",
+        duaArabic: "بَارَكَ اللَّهُ لَكُمَا، وَبَارَكَ عَلَيْكُمَا، وَجَمَعَ بَيْنَكُمَا فِي خَيْرٍ",
+        duaTransliteration: "Bārakallāhu lakumā, wa bāraka ʿalaykumā, wa jamaʿa baynakumā fī khayr.",
+        duaTranslation: "May Allah bless you both, shower His blessings upon you both, and join you both together in goodness.",
         dateText: "January 23rd, 2027",
         timeText: "1 PM Onwards",
         venueName: "White Wings, Gampola",
@@ -1387,6 +1445,10 @@
       document.getElementById("cfg-bride-name").textContent = content.brideName;
       document.getElementById("cfg-bride-parents").textContent = content.brideParents;
       document.getElementById("cfg-family-message").textContent = content.familyMessage;
+      document.getElementById("cfg-prayer-request").textContent = content.prayerRequest;
+      document.getElementById("cfg-dua-arabic").textContent = content.duaArabic;
+      document.getElementById("cfg-dua-transliteration").textContent = content.duaTransliteration;
+      document.getElementById("cfg-dua-translation").textContent = content.duaTranslation;
       document.getElementById("cfg-date").textContent = content.dateText;
       document.getElementById("cfg-time").textContent = content.timeText;
       document.getElementById("cfg-venue").textContent = content.venueName;
